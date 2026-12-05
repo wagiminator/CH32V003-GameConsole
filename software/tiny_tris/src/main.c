@@ -285,15 +285,15 @@ return 0;
 
 void DELETE_LINE_TTRIS(void){
 uint8_t LOOP,SCAN_Line,ADDs_Block,OK_DELETE=0;
-uint8_t LINE_MEM[19]={0}; 
+uint8_t LINE_MEM[19];
 uint8_t Nb_of_Line_temp=0;
 for (LOOP=0;LOOP<19;LOOP++){
 ADDs_Block=1;
 for (SCAN_Line=0;SCAN_Line<12;SCAN_Line++){
 if (GRID_STAT_TTRIS(SCAN_Line,LOOP)==0) {ADDs_Block=0;}
 }
+LINE_MEM[LOOP]=ADDs_Block;
 if (ADDs_Block) {
-  LINE_MEM[LOOP]=1;
   OK_DELETE=1;
   }
 }
